@@ -1,0 +1,4 @@
+.env.sentry
+data
+SENTRY_BUG_ANALYSIS.md
+CLAUDE.md
