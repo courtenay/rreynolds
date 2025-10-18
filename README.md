@@ -2,6 +2,26 @@
 
 Interactive and command-line tools for browsing Sentry issues and creating tests from production errors.
 
+## Creating a Sentry Internal Integration
+
+Before using these tools, you need to create an internal integration in Sentry to get an auth token:
+
+1. Go to your Sentry organization settings: `https://your-sentry-url/settings/YOUR_ORG/developer-settings/`
+2. Click "Create New Integration"
+3. Select "Internal Integration"
+4. Fill in the integration details:
+   - **Name**: `Sentry CLI Tools` (or any name you prefer)
+   - **Webhook URL**: Leave blank (not needed)
+   - **Redirect URL**: Leave blank (not needed)
+5. Set the following **Permissions** (all Read access):
+   - **Project**: Read
+   - **Issue & Event**: Read
+   - **Organization**: Read
+6. Click "Save Changes"
+7. Copy the generated **Auth Token** - you'll need this for the `.env.sentry` file
+
+The auth token will only be shown once, so make sure to copy it immediately.
+
 ## Setup
 
 1. Make sure you have the Sentry configuration in `.env.sentry` (in this directory):
